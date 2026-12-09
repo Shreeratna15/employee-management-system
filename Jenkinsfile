@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -14,5 +15,12 @@ pipeline {
                 sh './mvnw clean package'
             }
         }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t employee-management-app:v3 .'
+            }
+        }
     }
 }
+
