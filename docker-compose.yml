@@ -1,0 +1,18 @@
+services:
+  employee-app:
+    image: employee-management-app:v2
+    container_name: employee-app
+    ports:
+      - "8081:8081"
+    environment:
+       SPRING_DATASOURCE_URL: jdbc:mysql://employee-mysql:3306/employee_db
+       SPRING_DATASOURCE_USERNAME: root
+       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+    networks:
+      - employee-network
+    restart: unless-stopped
+
+networks:
+  employee-network:
+    external: true
+    name: employee-network
