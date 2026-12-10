@@ -7,6 +7,7 @@ pipeline {
         SPRING_DATASOURCE_URL = 'jdbc:mysql://127.0.0.1:3307/employee_db'
         SPRING_DATASOURCE_USERNAME = 'root'
         DOCKER_IMAGE = 'shreeratna15/employee-management-app'
+        KUBECONFIG = '/var/lib/jenkins/.kube/config'
     }
 
     stages {
@@ -19,7 +20,7 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                sh 'docker build -t $DOCKER_IMAGE:v3 .'
+                sh 'docker build -t $DOCKER_IMAGE:v$BUILD_NUMBER .'
             }
         }
 
@@ -32,12 +33,26 @@ pipeline {
                 )]) {
                     sh '''
                         echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
-                        docker push $DOCKER_IMAGE:v3
+                        docker push $DOCKER_IMAGE:v$BUILD_NUMBER
                         docker logout
                     '''
                 }
             }
         }
+
+        stage('Deploy to Kubernetes') {
+            steps {
+                sh '''
+                    kubectl set image deployment/employee-app \
+                    employee-app=$DOCKER_IMAGE:v$BUILD_NUMBER \
+                    -n employee-management
+
+                    kubectl rollout status deployment/employee-app \
+                    -n employee-management --timeout=180s
+                '''
+            }
+        }
     }
 }
+
 
