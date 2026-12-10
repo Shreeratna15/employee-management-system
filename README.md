@@ -1,10 +1,12 @@
 # Employee Management System – DevOps Project
 
+![CI](https://github.com/Shreeratna15/employee-management-system/actions/workflows/ci.yml/badge.svg)
+
 ## Project Overview
 
-The Employee Management System is a Spring Boot-based application that performs employee management operations using REST APIs and a MySQL database.
+A Spring Boot-based Employee Management System that provides REST APIs for managing employee records using MySQL.
 
-This project demonstrates DevOps practices by automating application build, Docker image creation, image publishing, and Kubernetes deployment using Jenkins CI/CD.
+This project demonstrates CI/CD automation, containerization, and Kubernetes deployment.
 
 ## Technologies Used
 
@@ -12,40 +14,58 @@ This project demonstrates DevOps practices by automating application build, Dock
 - Spring Boot 4.2.0
 - Maven
 - MySQL 8.4
-- Docker
-- Docker Hub
-- Kubernetes
-- Minikube
-- Jenkins
 - Git and GitHub
+- GitHub Actions
+- Jenkins
+- Docker and Docker Hub
+- Kubernetes and Minikube
 
-## Project Architecture
+## Architecture
 
-GitHub → Jenkins → Maven Build → Docker Build → Docker Hub → Kubernetes Deployment → Employee Application → MySQL Database
+Developer → GitHub → GitHub Actions → Jenkins → Maven → Docker → Docker Hub → Kubernetes → Spring Boot Application → MySQL
 
 ## Application Features
 
-- Add new employees
-- Retrieve employee details
+- Add employees
+- View employee records
 - Update employee information
 - Delete employee records
-- Store employee information in MySQL
+- Store employee data in MySQL
 
 ## REST API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
 | POST | `/api/employees` | Add employee |
-| GET | `/api/employees` | Retrieve all employees |
-| GET | `/api/employees/{id}` | Retrieve employee by ID |
+| GET | `/api/employees` | Get all employees |
+| GET | `/api/employees/{id}` | Get employee by ID |
 | PUT | `/api/employees/{id}` | Update employee |
 | DELETE | `/api/employees/{id}` | Delete employee |
 
+## GitHub Actions – Continuous Integration
+
+GitHub Actions automatically runs when code is pushed to the main branch or a pull request is created.
+
+Workflow:
+1. Checkout source code.
+2. Set up Java 25.
+3. Start a temporary MySQL service.
+4. Build and test the application using Maven.
+
+Workflow file: `.github/workflows/ci.yml`
+
+## Jenkins – Continuous Delivery and Deployment
+
+Jenkins automates the following stages:
+1. Build the Spring Boot application using Maven.
+2. Build the Docker image.
+3. Push the image to Docker Hub.
+4. Update the Kubernetes Deployment.
+5. Verify the Kubernetes rollout.
+
 ## Docker Implementation
 
-The application is containerized using Docker.
-
-Docker builds an image using the Dockerfile and publishes it to Docker Hub.
+The application is packaged into a Docker image.
 
 Docker Hub image:
 
@@ -53,42 +73,29 @@ Docker Hub image:
 
 ## Kubernetes Implementation
 
-The application is deployed on Kubernetes using Minikube.
+The application is deployed using Minikube.
 
-Kubernetes resources include:
-
+Resources:
 - Namespace: `employee-management`
 - Deployment: `employee-app`
 - Service: `employee-service`
 - Secret: `employee-db-secret`
 
-Kubernetes manages application pods and supports rolling updates.
+Kubernetes manages application pods and rolling updates.
 
-## Jenkins CI/CD Pipeline
+## Testing and Verification
 
-The Jenkins pipeline automates these stages:
+- Employee CRUD API operations tested.
+- MySQL database connectivity verified.
+- GitHub Actions CI workflow successful.
+- Docker image successfully pushed to Docker Hub.
+- Jenkins pipeline successfully deployed the application.
+- Kubernetes rolling update verified.
 
-1. Build the application using Maven.
-2. Build the Docker image.
-3. Push the Docker image to Docker Hub.
-4. Deploy the updated image to Kubernetes.
-5. Verify the Kubernetes rollout.
+## GitHub Repository
 
-## Project Testing
-
-The following have been verified:
-
-- Employee CRUD REST APIs.
-- MySQL database connectivity.
-- Docker image creation and publishing.
-- Kubernetes application deployment.
-- Jenkins CI/CD pipeline.
-- Kubernetes rolling update.
-
-## Project Repository
-
-GitHub: https://github.com/Shreeratna15/employee-management-system
+https://github.com/Shreeratna15/employee-management-system
 
 ## Conclusion
 
-This project demonstrates how DevOps tools and practices can automate the build, containerization, and deployment of a Spring Boot application using Jenkins, Docker, and Kubernetes.
+This project demonstrates the use of GitHub Actions, Jenkins, Maven, Docker, and Kubernetes to automate the build, testing, containerization, and deployment of a Spring Boot application.
